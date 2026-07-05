@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sweet Baby Sabahat ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+overflow:hidden;
+font-family:Poppins,sans-serif;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(to bottom,#020111,#0b1d4d,#1d2951);
+color:white;
+}
+
+/* Stars */
+
+.stars{
+position:absolute;
+width:100%;
+height:100%;
+background:
+radial-gradient(2px 2px at 20% 30%,white,transparent),
+radial-gradient(2px 2px at 70% 20%,white,transparent),
+radial-gradient(1px 1px at 40% 70%,white,transparent),
+radial-gradient(2px 2px at 80% 80%,white,transparent),
+radial-gradient(1px 1px at 10% 80%,white,transparent),
+radial-gradient(2px 2px at 60% 60%,white,transparent),
+radial-gradient(2px 2px at 30% 40%,white,transparent);
+animation:twinkle 6s infinite alternate;
+}
+
+@keyframes twinkle{
+0%{opacity:.5;}
+100%{opacity:1;}
+}
+
+/* Moon */
+
+.moon{
+position:absolute;
+top:60px;
+right:80px;
+width:120px;
+height:120px;
+border-radius:50%;
+background:#fff9c4;
+box-shadow:0 0 50px white;
+animation:glow 3s infinite alternate;
+}
+
+@keyframes glow{
+from{box-shadow:0 0 40px white;}
+to{box-shadow:0 0 90px #fff;}
+}
+
+/* Card */
+
+.card{
+position:relative;
+z-index:5;
+width:90%;
+max-width:600px;
+padding:40px;
+text-align:center;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+border-radius:25px;
+border:1px solid rgba(255,255,255,.2);
+box-shadow:0 0 50px rgba(255,192,203,.25);
+animation:fade 1.5s;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+h1{
+font-size:42px;
+font-family:"Great Vibes",cursive;
+color:#ffd5ec;
+margin-bottom:15px;
+}
+
+.subtitle{
+font-size:20px;
+opacity:.9;
+margin-bottom:35px;
+}
+
+/* Envelope */
+
+.envelope{
+width:180px;
+height:120px;
+margin:auto;
+position:relative;
+cursor:pointer;
+transition:.4s;
+animation:bounce 2s infinite;
+}
+
+.envelope:hover{
+transform:scale(1.05);
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+.base{
+position:absolute;
+bottom:0;
+width:100%;
+height:100%;
+background:#ff8fb3;
+border-radius:0 0 12px 12px;
+}
+
+.flap{
+position:absolute;
+width:0;
+height:0;
+border-left:90px solid transparent;
+border-right:90px solid transparent;
+border-top:70px solid #ff5d8f;
+transform-origin:top;
+transition:.8s;
+}
+
+.paper{
+position:absolute;
+left:10%;
+bottom:10px;
+width:80%;
+height:90%;
+background:white;
+border-radius:10px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:40px;
+color:#ff4f86;
+transition:.8s;
+}
+
+/* Letter */
+
+#letter{
+display:none;
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.75);
+backdrop-filter:blur(12px);
+justify-content:center;
+align-items:center;
+z-index:20;
+padding:20px;
+}
+
+.letterCard{
+background:white;
+color:#444;
+width:90%;
+max-width:700px;
+padding:45px;
+border-radius:25px;
+text-align:center;
+animation:pop .8s;
+}
+
+@keyframes pop{
+from{
+transform:scale(.6);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+.letterCard h2{
+font-family:"Great Vibes";
+font-size:55px;
+color:#ff4d88;
+margin-bottom:20px;
+}
+
+.message{
+font-size:20px;
+line-height:2;
+}
+
+.heart{
+position:absolute;
+color:#ff5d8f;
+animation:float linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(110vh);
+opacity:0;
+}
+30%{
+opacity:1;
+}
+to{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+.beat{
+font-size:70px;
+margin-top:20px;
+animation:beat 1s infinite;
+}
+
+@keyframes beat{
+50%{
+transform:scale(1.2);
+}
+}
+
+button{
+margin-top:30px;
+padding:15px 35px;
+border:none;
+border-radius:50px;
+background:#ff4f86;
+color:white;
+font-size:18px;
+cursor:pointer;
+}
+
+canvas{
+position:absolute;
+inset:0;
+pointer-events:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="moon"></div>
+
+<div id="heartContainer"></div>
+
+<div class="card">
+
+<h1>Hi my sweet baby Sabahat ❤️</h1>
+
+<p class="subtitle">
+I made a little something for you...
+</p>
+
+<div class="envelope" onclick="openLetter()">
+
+<div class="flap"></div>
+
+<div class="base"></div>
+
+<div class="paper">💌</div>
+
+</div>
+
+<p style="margin-top:20px;">
+Click the letter 💕
+</p>
+
+</div>
+
+<div id="letter">
+
+<div class="letterCard">
+
+<h2>To My Sweet Baby Sabahat ❤️</h2>
+
+<p class="message">
+
+I love you so much meri jaan. ❤️
+
+<br><br>
+
+U da besttt pookie, hope this little gesture makes your day and you're happy 😋
+
+<br><br>
+
+Thank you for making me smile every single day.
+
+Every moment with you is my favourite.
+
+Kuchupuchu ho ap meri.
+
+<br><br>
+
+Just remember...
+
+<br><br>
+
+<span style="font-size:34px;color:#ff4f86;font-weight:bold;">
+I LOVE YOU ❤️
+</span>
+
+<br><br>
+
+MWAH MWAH MWAH MWAH 😘😘😘😘
+
+</p>
+
+<div class="beat">
+❤️
+</div>
+
+<p style="margin-top:15px;font-size:20px;color:#ff4f86;">
+Forever & Always ❤️
+</p>
+
+<button onclick="closeLetter()">
+Close ❤️
+</button>
+
+</div>
+
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script>
+
+const heartContainer = document.getElementById("heartContainer");
+
+for(let i=0;i<60;i++){
+
+const h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=(12+Math.random()*25)+"px";
+
+h.style.animationDuration=(6+Math.random()*10)+"s";
+
+h.style.animationDelay=Math.random()*6+"s";
+
+heartContainer.appendChild(h);
+
+}
+
+const canvas=document.getElementById("canvas");
+
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+
+canvas.height=window.innerHeight;
+
+window.addEventListener("resize",()=>{
+
+canvas.width=window.innerWidth;
+
+canvas.height=window.innerHeight;
+
+});
+
+let confetti=[];
+
+function launchConfetti(){
+
+confetti=[];
+
+for(let i=0;i<250;i++){
+
+confetti.push({
+
+x:Math.random()*canvas.width,
+
+y:-20,
+
+dx:(Math.random()-0.5)*7,
+
+dy:Math.random()*5+4,
+
+r:Math.random()*6+2,
+
+color:`hsl(${Math.random()*360},100%,60%)`
+
+});
+
+}
+
+animate();
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+confetti.forEach((p)=>{
+
+ctx.beginPath();
+ctx.fillStyle=p.color;
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fill();
+
+p.x+=p.dx;
+p.y+=p.dy;
+
+});
+
+confetti=confetti.filter(p=>p.y<canvas.height);
+
+confetti.forEach(p=>{
+
+p.y+=p.dy;
+
+});
+
+if(confetti.length>0){
+
+requestAnimationFrame(animate);
+
+}
+
+}
+
+function openLetter(){
+
+document.querySelector(".flap").style.transform="rotateX(180deg)";
+
+document.querySelector(".paper").style.transform="translateY(-120px)";
+
+setTimeout(()=>{
+
+document.getElementById("letter").style.display="flex";
+
+launchConfetti();
+
+},700);
+
+}
+
+function closeLetter(){
+
+document.getElementById("letter").style.display="none";
+
+document.querySelector(".flap").style.transform="rotateX(0deg)";
+
+document.querySelector(".paper").style.transform="translateY(0px)";
+
+}
+
+for(let i=0;i<40;i++){
+
+const sparkle=document.createElement("div");
+
+sparkle.style.position="absolute";
+
+sparkle.style.width="3px";
+
+sparkle.style.height="3px";
+
+sparkle.style.background="white";
+
+sparkle.style.borderRadius="50%";
+
+sparkle.style.left=Math.random()*100+"vw";
+
+sparkle.style.top=Math.random()*100+"vh";
+
+sparkle.style.boxShadow="0 0 12px white";
+
+sparkle.style.animation=`twinkle ${2+Math.random()*3}s infinite`;
+
+document.body.appendChild(sparkle);
+
+}
+
+document.body.addEventListener("mousemove",(e)=>{
+
+const heart=document.createElement("div");
+
+heart.innerHTML="💖";
+
+heart.style.position="absolute";
+
+heart.style.left=e.pageX+"px";
+
+heart.style.top=e.pageY+"px";
+
+heart.style.pointerEvents="none";
+
+heart.style.fontSize="18px";
+
+heart.style.transition="all 1s ease";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.style.transform="translateY(-40px) scale(1.5)";
+
+heart.style.opacity="0";
+
+},10);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},1000);
+
+});
+
+</script>
+
+</body>
+</html>
